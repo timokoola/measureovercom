@@ -84,13 +84,13 @@ function foldSentences(id: FormatId, locale: PageLocale): string[] {
     out.push(
       locale === 'es'
         ? 'El siguiente corte de la norma, el A7, mide 74 × 105 mm. Existe en ISO 216 y no es una hoja de oficina.'
-        : 'Nästa snitt i standarden, A7, mäter 74 × 105 mm. Det finns i ISO 216 och är inget kontorsark.'
+        : 'Nästa format i standarden, A7, mäter 74 × 105 mm. Det finns i ISO 216 och är inget kontorsark.'
     );
   } else if (id === 'b5') {
     out.push(
       locale === 'es'
         ? 'El siguiente corte, el B6, mide 125 × 176 mm en la misma tabla. No tiene ficha propia.'
-        : 'Nästa snitt, B6, mäter 125 × 176 mm i samma tabell. Det har ingen egen sida.'
+        : 'Nästa format, B6, mäter 125 × 176 mm i samma tabell. Det har ingen egen sida.'
     );
   } else if (index === 0) {
     out.push(
@@ -140,8 +140,8 @@ function dpiNote(id: FormatId, locale: PageLocale): string {
   }
   if (id === 'a0' || id === 'a1' || id === 'b0' || id === 'b1') {
     return locale === 'es'
-      ? 'A 300 ppp este pliego suele no caber en el lienzo del navegador. Para un póster que se ve de lejos, el taller acepta 150 ppp.'
-      : 'Vid 300 dpi får det här arket oftast inte plats på webbläsarens duk. För en affisch som ses på avstånd tar verkstaden 150 dpi.';
+      ? 'A 300 ppp este pliego suele no caber en el navegador. Para un póster que se ve de lejos, el taller acepta 150 ppp.'
+      : 'Vid 300 dpi får det här arket oftast inte plats i webbläsaren. För en affisch som ses på avstånd tar verkstaden 150 dpi.';
   }
   if (series === 'poster' || id === 'b2' || id === 'b3') {
     return locale === 'es'

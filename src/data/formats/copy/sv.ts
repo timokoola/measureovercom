@@ -9,7 +9,7 @@ export const svHub: HubCopy = {
     'Mått på A- och B-serien, US Letter, Legal och Tabloid, affischer (50×70, 70×100) och fotostorlekar. Millimeter, centimeter, tum och pixlar vid 300, 150 och 72 dpi.',
   h1: 'Pappersstorlekar',
   intro: [
-    'Här är arken som söks i Sverige och i Spanien: A-serien, B-serien, de tre amerikanska storlekarna, affischmåtten i jämna centimeter och fotolabbets kopior. Varje sida ger millimeter, centimeter, tum och pixlar vid 300, 150 och 72 dpi, och säger vilket grannformat den inte får blandas ihop med.',
+    'Här är arken som söks i Sverige och i Spanien: A-serien, B-serien, de tre amerikanska storlekarna, affischmåtten i jämna centimeter och fotolabbets kopior. Varje sida ger millimeter, centimeter, tum och pixlar vid 300, 150 och 72 dpi, och säger vilket närliggande format den inte får blandas ihop med.',
     'A och B kommer från ISO 216:2007, de beskurna måtten i millimeter. En affisch på 50×70 är varken A2 eller B2, och ett 10×15-foto är inte 4×6 tum. Skillnaden är några millimeter, precis så mycket att pappret inte går ner i ramen. Folio är inget svenskt standardark. Ordet betyder olika saker beroende på vem som säger det.',
     'Själva verktyget MeasureOver mäter en bild mot A6 till A0 samt US Letter, Legal och Tabloid. Resten av listan är uppslagsverk för den som ska beställa papper eller ram. Det finns ingen knapp för 50×70 eller B2.',
   ],
@@ -77,7 +77,7 @@ export const svCopy: Record<FormatId, Editorial> = {
       'Grundarket: sexton A4 ryms i ett enda A0',
     ],
     watchout:
-      'Det är varken affischen 70×100 cm eller B0. 70×100 mäter 700 × 1000 mm, både smalare och lägre. B0 mäter 1000 × 1414 mm och är större på båda leden. Det är en annan rad i standarden. Står det A0 i filen är snittet 841 × 1189 mm.',
+      'Det är varken affischen 70×100 cm eller B0. 70×100 mäter 700 × 1000 mm, både smalare och lägre. B0 mäter 1000 × 1414 mm och är större på båda leden. Det är en annan rad i standarden. Står det A0 i filen ska arket vara 841 × 1189 mm.',
     faqs: [
       {
         q: 'Vad mäter A0 i centimeter och tum?',
@@ -89,7 +89,7 @@ export const svCopy: Record<FormatId, Editorial> = {
       },
       {
         q: 'Går det att exportera A0 i 300 dpi?',
-        a: 'MeasureOver börjar på 300 dpi och sänker upplösningen om duken inte får plats i webbläsaren. På A0 händer det nästan alltid. Många tryckerier tar 150 dpi på ett ark som ses på avstånd.',
+        a: 'MeasureOver börjar på 300 dpi och sänker upplösningen om webbläsaren inte kan rita upp arket. På A0 händer det nästan alltid. Många tryckerier tar 150 dpi på ett ark som ses på avstånd.',
       },
     ],
   },
@@ -109,14 +109,14 @@ export const svCopy: Record<FormatId, Editorial> = {
       'Ritningar som inte får plats på A2 och blir för stora på A0',
       'Konferensaffischer och presentationsblad',
       'Stora mönsterdelar i sömnad eller snickeri',
-      'Flippchart, om stället verkligen tar 594 mm i bredd',
+      'Blädderblock, om stället verkligen rymmer 594 mm i bredd',
     ],
     watchout:
       'En ram märkt 61×91 cm har ett hål på 610 × 910 mm. A1, 594 × 841 mm, ligger löst i den och har en annan proportion. 70×100 är ett annat ark, 700 × 1000 mm.',
     faqs: [
       {
         q: 'Vad mäter A1 i centimeter?',
-        a: '59,4 × 84,1 cm. I tum, 23,39 × 33,11. Snittmåttet är 594 × 841 mm.',
+        a: '59,4 × 84,1 cm. I tum, 23,39 × 33,11. Det beskurna måttet är 594 × 841 mm.',
       },
       {
         q: 'Är A1 hälften av A0?',
@@ -173,7 +173,7 @@ export const svCopy: Record<FormatId, Editorial> = {
       'A3 mäter 297 × 420 mm, dubbla ett A4. Det sammanfaller varken med Tabloid eller med ramen 30×40 cm.',
     lead: [
       'A3 mäter 297 × 420 mm (29,7 × 42 cm, 11,69 × 16,54 tum). Det är dubbla ett A4: A3:s kortsida är A4:s långsida. I Sverige är det arkitektens och illustratörens vardagsark ovanför A4, inte ett särskilt smeknamn.',
-      'Det räcker till en teckning som blir liten på A4, en meny, en diskbänksaffisch eller en möbleringsritning. Det når inte A2 (420 × 594 mm) och det sammanfaller inte med de amerikanska arken eller med ramen 30×40.',
+      'Det räcker till en teckning som blir liten på A4, en meny, en affisch vid disken eller en möbleringsritning. Det når inte A2 (420 × 594 mm) och det sammanfaller inte med de amerikanska arken eller med ramen 30×40.',
     ],
     uses: [
       'Teckningar, portfolioark och planritningar av ett rum',
@@ -207,8 +207,8 @@ export const svCopy: Record<FormatId, Editorial> = {
     summary:
       'A4 mäter 210 × 297 mm. Det är standardarket i Sverige, inte samma sak som US Letter eller ett foto på 20×30 cm.',
     lead: [
-      'A4 mäter 210 × 297 mm (21 × 29,7 cm, 8,27 × 11,69 tum). Det är skrivarens, rapportens och kopiatorns ark. I Sverige behöver det inget annat namn. I Spanien kallas samma ark ofta folio i dagligt tal. Det äldre spanska foliokomåttet, 215 × 315 mm, är ett annat ark.',
-      'Två A5 kommer ur ett A4, och två A4 blir ett A3. Proportionen är seriens √2, beskuren till millimeter. Vid 300 dpi är det 2 480 × 3 508 px, den export MeasureOver gör för det här arket när webbläsaren rymmer duken.',
+      'A4 mäter 210 × 297 mm (21 × 29,7 cm, 8,27 × 11,69 tum). Det är skrivarens, rapportens och kopiatorns ark. I Sverige behöver det inget annat namn. I Spanien kallas samma ark ofta folio i dagligt tal. Det äldre spanska foliomåttet, 215 × 315 mm, är ett annat ark.',
+      'Två A5 kommer ur ett A4, och två A4 blir ett A3. Proportionen är seriens √2, beskuren till millimeter. Vid 300 dpi är det 2 480 × 3 508 px, den export MeasureOver gör för det här arket när webbläsaren kan rita upp arket.',
     ],
     uses: [
       'Vanlig utskrift, rapporter och blanketter',
@@ -275,7 +275,7 @@ export const svCopy: Record<FormatId, Editorial> = {
     description:
       'A6 mäter 105 × 148 mm (10,5 × 14,8 cm), hälften av ett A5. Det är det klassiska vykortet. Ett foto på 10×15 cm är 5 mm smalare.',
     summary:
-      'A6 mäter 105 × 148 mm. Det är vykortet och det lilla kortet, nära ett 10×15-foto men inte samma snitt.',
+      'A6 mäter 105 × 148 mm. Det är vykortet och det lilla kortet, nära ett 10×15-foto men inte samma format.',
     lead: [
       'A6 mäter 105 × 148 mm (10,5 × 14,8 cm, 4,13 × 5,83 tum). Det är ett vikt A5. Fyra A6 ryms i ett A4 och sexton i ett A2. Det får plats i en ficka och är vykortet som fortfarande trycks utan att kallas foto.',
       'Laboratoriets 10×15 cm mäter 100 × 150 mm. A6 är 5 mm bredare och 2 mm lägre. I handen ser de ut som syskon. I skärmaskinen gör de inte det.',
@@ -287,7 +287,7 @@ export const svCopy: Record<FormatId, Editorial> = {
       'Prov av ett motiv innan det förstoras',
     ],
     watchout:
-      'Beställ inte 10×15 om formen är satt till 105 × 148 mm, och inte tvärtom. Det är inte heller 9×13 (90 × 130 mm), den äldre kopian, som är mindre på båda leden. Nästa snitt i standarden, A7, mäter 74 × 105 mm. Det finns, men det är inget kontorsark och har ingen egen sida här.',
+      'Beställ inte 10×15 om formen är satt till 105 × 148 mm, och inte tvärtom. Det är inte heller 9×13 (90 × 130 mm), den äldre kopian, som är mindre på båda leden. Nästa format i standarden, A7, mäter 74 × 105 mm. Det finns, men det är inget kontorsark och har ingen egen sida här.',
     faqs: [
       {
         q: 'Vad mäter A6 i centimeter?',
@@ -334,7 +334,7 @@ export const svCopy: Record<FormatId, Editorial> = {
       },
       {
         q: 'Är 300 dpi rimligt?',
-        a: 'Filen vid 300 dpi passerar 11 000 × 16 000 pixlar. För en botten som ses på avstånd är 150 dpi det verkstaden oftast tar emot. MeasureOver har inte B0 som mätark.',
+        a: 'Filen vid 300 dpi passerar 11 000 × 16 000 pixlar. För en botten som ses på avstånd är 150 dpi det verkstaden oftast tar emot. MeasureOver har inte B0 som valbart pappersformat.',
       },
     ],
   },
@@ -415,7 +415,7 @@ export const svCopy: Record<FormatId, Editorial> = {
     description:
       'B3 mäter 353 × 500 mm (35,3 × 50 cm). Det ligger mellan A3 och A2, och det är varken affischen 30×40 eller 40×50.',
     summary:
-      'B3 mäter 353 × 500 mm. Det är ISO-måttet mellan A3 och A2, ovanligt i en ramhylla.',
+      'B3 mäter 353 × 500 mm. Det är ISO-måttet mellan A3 och A2, ovanligt i en ramaffär.',
     lead: [
       'B3 mäter 353 × 500 mm (35,3 × 50 cm, 13,9 × 19,69 tum). I B-serien är det hälften av ett B2 och dubbla ett B4. Ytan, 176 500 mm², hamnar mellan A3 (124 740 mm²) och A2 (249 480 mm²). Det är därför serien finns.',
       'I en pappershandel ligger det inte i hyllan med ris. Det dyker upp när en teckning inte får plats på A3 och ett A2 lämnar för mycket vitt papper, eller i häften från tryckerier som fortfarande namnger B-serien.',
@@ -457,7 +457,7 @@ export const svCopy: Record<FormatId, Editorial> = {
     ],
     uses: [
       'Kuvert och mappar som ska svälja ett A4 ovikt',
-      'Häften och tidskrifter i det snittet',
+      'Häften och tidskrifter i det formatet',
       'Tidningsark i den äldre benämningen',
       'Ett mellansteg när A4 är för trångt och A3 för stort',
     ],
@@ -474,7 +474,7 @@ export const svCopy: Record<FormatId, Editorial> = {
       },
       {
         q: 'Är det dubbla A4?',
-        a: 'Nej. Dubbla A4 är A3, 297 × 420 mm. B4 är ett annat snitt, B-seriens.',
+        a: 'Nej. Dubbla A4 är A3, 297 × 420 mm. B4 är ett annat format, B-seriens.',
       },
     ],
   },
@@ -485,13 +485,13 @@ export const svCopy: Record<FormatId, Editorial> = {
     description:
       'B5 mäter 176 × 250 mm (17,6 × 25 cm). Det ligger mellan A5 och A4. Ett foto på 18×24 cm liknar det och stämmer inte.',
     summary:
-      'B5 mäter 176 × 250 mm. Det är ett boksnitt mellan A5 och A4, inte samma sak som fotot 18×24 cm.',
+      'B5 mäter 176 × 250 mm. Det är ett bokformat mellan A5 och A4, inte samma sak som fotot 18×24 cm.',
     lead: [
       'B5 mäter 176 × 250 mm (17,6 × 25 cm, 6,93 × 9,84 tum). Det är hälften av ett B4. I bokhyllan är det en bok: högre än A5 (148 × 210 mm) och mindre än A4 (210 × 297 mm).',
       'Ett foto på 18×24 cm mäter 180 × 240 mm. Det är nära: 4 mm bredare och 10 mm lägre. En bok i B5 går inte ner i en 18×24-ram utan att beskäras, och fotot återskapar inte bokens höjd.',
     ],
     uses: [
-      'Böcker, häften och tidskrifter i det snittet',
+      'Böcker, häften och tidskrifter i det formatet',
       'Manualer som vill ha mer luft än A5 utan att bli A4',
       'Dubbla ett B6 (125 × 176 mm), som standarden också definierar men som inte har en egen sida här',
       'Att jämföra en «boklik» beställning med fotot 18×24 innan ramen köps',
@@ -532,7 +532,7 @@ export const svCopy: Record<FormatId, Editorial> = {
       'Standardarket i många program när språket inte är svenska',
     ],
     watchout:
-      'Kalla det inte folio. Folio i en spansk pappershandel är A4. Folio i skrivaren (8,5 × 13 tum) är längre, och det traditionella folio mäter 215 × 315 mm: nästan samma bredd som Letter (0,9 mm smalare) och 35,6 mm högre. Tre namn, tre snitt.',
+      'Kalla det inte folio. Folio i en spansk pappershandel är A4. Folio i skrivaren (8,5 × 13 tum) är längre, och det traditionella folio mäter 215 × 315 mm: nästan samma bredd som Letter (0,9 mm smalare) och 35,6 mm högre. Tre namn, tre format.',
     faqs: [
       {
         q: 'Vad mäter Letter i millimeter?',
@@ -540,7 +540,7 @@ export const svCopy: Record<FormatId, Editorial> = {
       },
       {
         q: 'Kan jag skriva ut Letter på A4?',
-        a: 'Bara om du skalar eller accepterar en beskärning. Det är 5,9 mm för brett och 17,6 mm för lågt. «Anpassa till sida» ändrar teckningens verkliga storlek.',
+        a: 'Bara om du skalar eller accepterar en beskärning. Det är 5,9 mm för brett och 17,6 mm för kort. «Anpassa till sida» ändrar teckningens verkliga storlek.',
       },
       {
         q: 'Hur många pixlar har det vid 300 dpi?',
@@ -557,7 +557,7 @@ export const svCopy: Record<FormatId, Editorial> = {
     summary:
       'US Legal mäter 215,9 × 355,6 mm (8,5 × 14 tum). Det är 25,4 mm högre än skrivarens Folio, som mäter 8,5 × 13 tum.',
     lead: [
-      'US Legal mäter 8,5 × 14 tum, alltså 215,9 × 355,6 mm (21,59 × 35,56 cm). Samma bredd som Letter, 76,2 mm högre. De tre extra tummen är 14 minus 11.',
+      'US Legal mäter 8,5 × 14 tum, alltså 215,9 × 355,6 mm (21,59 × 35,56 cm). Samma bredd som Letter, 76,2 mm högre. Skillnaden är tre tum: 14 minus 11.',
       'I stora delar av Latinamerika är «oficio» ett annat ark, ofta 8,5 × 13 tum (215,9 × 330,2 mm), exakt en tum, 25,4 mm, kortare än Legal. Många skrivare kallar det arket Folio. Står det Legal i pdf:en är höjden 14 tum, inte 13.',
     ],
     uses: [
@@ -610,7 +610,7 @@ export const svCopy: Record<FormatId, Editorial> = {
       },
       {
         q: 'Är tabloid och ledger olika ark?',
-        a: 'Det är samma papper. Tabloid används om 11 × 17 (högre än brett) och ledger om 17 × 11. Tummen ändras inte.',
+        a: 'Det är samma papper. Tabloid används om 11 × 17 (högre än brett) och ledger om 17 × 11. Siffrorna i tum ändras inte.',
       },
       {
         q: 'Hur många pixlar har det vid 300 dpi?',
@@ -628,7 +628,7 @@ export const svCopy: Record<FormatId, Editorial> = {
       'Affischen 30×40 cm mäter 300 × 400 mm, proportion 3:4. Ett A3 är 20 mm högre och går inte ner i ramen.',
     lead: [
       '30×40 cm mäter 300 × 400 mm jämnt (11,81 × 15,75 tum), proportion 3:4. Det är ett ram- och bladformat, ett av dem som ligger i travar i en affischbutik, inte ett ISO-ark.',
-      'A3 mäter 297 × 420 mm. Det är 3 mm för smalt och 20 mm för högt. De 20 millimeterna är det som sticker ut eller måste skäras. Ett foto på 20×30 cm, med passepartout, bor ofta i just den här ramen. Själva affischpappret är 30×40.',
+      'A3 mäter 297 × 420 mm. Det är 3 mm för smalt och 20 mm för högt. De 20 millimeterna är det som sticker ut eller måste skäras. Ett foto på 20×30 cm, med passepartout, är det som oftast sitter i den här ramen. Själva affischpappret är 30×40.',
     ],
     uses: [
       'Mindre blad och affischer i hall eller ovanför ett skrivbord',
@@ -697,8 +697,8 @@ export const svCopy: Record<FormatId, Editorial> = {
     summary:
       '50×70 cm mäter 500 × 700 mm. Det är standardaffischen, 7 mm lägre än B2 och klart större än A2.',
     lead: [
-      '50×70 cm mäter 500 × 700 mm (19,69 × 27,56 tum), proportion 5:7. Det är affischen man menar i en svensk ramhylla och den vanliga affischen i Spanien: planscher, citat, fotografier på väggen.',
-      'ISO:s B2 mäter 500 × 707 mm. Samma bredd, 7 mm högre. A2 mäter 420 × 594 mm och är klart mindre. Står det 50×70 i varukorgen ska filen vara 500 × 700 mm, inte «vanliga A2» och inte B2.',
+      '50×70 cm mäter 500 × 700 mm (19,69 × 27,56 tum), proportion 5:7. Det är affischen man menar i en svensk ramaffär, och den vanliga affischen i Spanien: planscher, citat och fotografier på väggen.',
+      'ISO:s B2 mäter 500 × 707 mm. Samma bredd, 7 mm högre. A2 mäter 420 × 594 mm och är klart mindre. Står det 50×70 i beställningen ska filen vara 500 × 700 mm, inte «vanliga A2» och inte B2.',
     ],
     uses: [
       'Vardagsaffischen ovanför soffan eller sängen',
@@ -763,9 +763,9 @@ export const svCopy: Record<FormatId, Editorial> = {
     h1: 'Affisch 61×91 cm',
     title: `Affisch 61×91 cm: 610 × 910 mm, inte 24×36${BRAND}`,
     description:
-      '61×91 cm mäter 610 × 910 mm. En affisch på 24×36 tum mäter 609,6 × 914,4 mm: 0,4 mm smalare och 4,4 mm högre. Inte samma snitt.',
+      '61×91 cm mäter 610 × 910 mm. En affisch på 24×36 tum mäter 609,6 × 914,4 mm: 0,4 mm smalare och 4,4 mm högre. Inte samma format.',
     summary:
-      '61×91 cm i katalogen mäter 610 × 910 mm. Det ligger nära 24×36 tum (609,6 × 914,4 mm) och är inte samma snitt.',
+      '61×91 cm i katalogen mäter 610 × 910 mm. Det ligger nära 24×36 tum (609,6 × 914,4 mm) och är inte samma format.',
     lead: [
       'När en katalog säger 61×91 cm är arket 610 × 910 mm (24,02 × 35,83 tum). Rektangelns proportion är 61:91, nära 2:3 men inte lika: 910 / 610 = 1,492, och 3/2 är 1,5.',
       'Affischen 24×36 tum mäter 24 × 25,4 = 609,6 mm i bredd och 36 × 25,4 = 914,4 mm i höjd. Den är 0,4 mm smalare och 4,4 mm högre än 610 × 910. Dessutom är 24×36 exakt 2:3. Den som rundar «det är samma» samlar de 4,4 millimeterna i höjden, och i en ram med utfall syns de.',
@@ -777,7 +777,7 @@ export const svCopy: Record<FormatId, Editorial> = {
       'Ett alternativ till 50×70 när både bredd och höjd ska upp',
     ],
     watchout:
-      'Det är inte A1 (594 × 841 mm), inte B1 (707 × 1000 mm) och inte 70×100. Det är inte heller biofilmone-sheet på 27×41 tum. Säger ramen 61×91 ska snittet vara 610 × 910 mm. Är filen född som 24×36 tum får man välja: skär bort 4,4 mm i höjd, eller hitta en ram som säger 24×36.',
+      'Det är inte A1 (594 × 841 mm), inte B1 (707 × 1000 mm) och inte 70×100. Det är inte heller den amerikanska biofilmspostern på 27×41 tum. Säger ramen 61×91 ska formatet vara 610 × 910 mm. Är filen född som 24×36 tum får man välja: skär bort 4,4 mm i höjd, eller hitta en ram som säger 24×36.',
     faqs: [
       {
         q: 'Vad mäter 61×91 i millimeter?',
@@ -847,7 +847,7 @@ export const svCopy: Record<FormatId, Editorial> = {
       'Färgprov innan man går upp till 13×18',
     ],
     watchout:
-      'Det är inte ett passfoto eller ett ID-kortsfoto. De är ett litet identifieringsporträtt, inte en 10×15-kopia. Det är inte heller A6 (105 × 148 mm) eller 9×13 (90 × 130 mm). I en spansk kopiaffär betyder «tamaño postal» oftast det här 10×15, inte ett A6-vykort. Gäller beställningen ett officiellt dokument är det kravet i ärendet som styr, inte den här sidan.',
+      'Det är inte ett passfoto. Ett passfoto är ett litet porträtt för legitimering, inte en kopia i 10×15. Det är inte heller A6 (105 × 148 mm) eller 9×13 (90 × 130 mm). I ett spanskt fotolabb betyder «tamaño postal» (ungefär vykortsformat) oftast just det här 10×15, inte ett A6-vykort. Gäller beställningen ett officiellt dokument är det kravet i ärendet som styr, inte den här sidan.',
     faqs: [
       {
         q: 'Vad mäter ett foto på 10×15?',
@@ -882,7 +882,7 @@ export const svCopy: Record<FormatId, Editorial> = {
       'Steget före 15×20 eller 18×24',
     ],
     watchout:
-      'Beställ inte 5×7 på ett europeiskt labb och vänta dig det här snittet, och inte tvärtom om ramen kommer från USA. Tre millimeter i bredd räcker för att kopian inte ska gå ner. 15×20 byter dessutom proportion: det är 3:4.',
+      'Beställ inte 5×7 på ett europeiskt labb och vänta dig det här formatet, och inte tvärtom om ramen kommer från USA. Tre millimeter i bredd räcker för att kopian inte ska gå ner. 15×20 byter dessutom proportion: det är 3:4.',
     faqs: [
       {
         q: 'Vad mäter ett foto på 13×18?',
@@ -1013,7 +1013,7 @@ export const svCopy: Record<FormatId, Editorial> = {
       'Folio är inte ett ark. I butiken är det A4, det äldre måttet är 215 × 315 mm och skrivarens Folio är 215,9 × 330,2 mm.',
     lead: [
       'Folio är inget ark man köper i Sverige under det namnet. Ber man om en bunt «folios» i en spansk pappershandel får man A4: 210 × 297 mm. Det är vardagssvaret, och det är det som gäller i skrivaren hemma. Ordet släpar ändå med sig tre andra ark som inte stämmer överens.',
-      'Det äldre folio, från före DIN-standarden, mäter 215 × 315 mm. Dess hälft, den tidens cuartilla, mäter 157,5 × 215 mm. En del tryckerier annonserar fortfarande «folio» som 22 × 32 cm, alltså 220 × 320 mm. Och i Windows och i många drivrutiner mäter pappret som heter Folio 8,5 × 13 tum: 215,9 × 330,2 mm. Fyra snitt. Inget av dem är ISO utom butikens A4.',
+      'Det äldre folio, från före DIN-standarden, mäter 215 × 315 mm. Dess hälft, den tidens cuartilla, mäter 157,5 × 215 mm. En del tryckerier annonserar fortfarande «folio» som 22 × 32 cm, alltså 220 × 320 mm. Och i Windows och i många drivrutiner mäter pappret som heter Folio 8,5 × 13 tum: 215,9 × 330,2 mm. Fyra olika format. Inget av dem är ISO utom butikens A4.',
     ],
     uses: [
       'Att veta vad man kryssar i när skrivarmenyn säger Folio',

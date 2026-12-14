@@ -208,7 +208,7 @@ const svChrome: Chrome = {
     area: 'Yta',
   },
   sizeCaption: {
-    primary: 'Snittmått',
+    primary: 'Beskuret mått',
     everyday: 'Vardag i en spansk butik: ett A4',
     traditional: 'Äldre folio, från före standarden',
     shop: 'Vissa tryckerier annonserar det så (22 × 32 cm)',

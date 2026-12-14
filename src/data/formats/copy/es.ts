@@ -93,7 +93,7 @@ export const esCopy: Record<FormatId, Editorial> = {
       },
       {
         q: '¿Se puede exportar un A0 a 300 ppp?',
-        a: 'MeasureOver parte de 300 ppp y baja la resolución si el lienzo no cabe en el navegador. En un A0 eso pasa casi siempre. Para un pliego que se ve de lejos, muchas imprentas aceptan 150 ppp.',
+        a: 'MeasureOver parte de 300 ppp y baja la resolución si el navegador no puede generar un archivo tan grande. En un A0 eso pasa casi siempre. Para un pliego que se ve de lejos, muchas imprentas aceptan 150 ppp.',
       },
     ],
   },
@@ -113,7 +113,7 @@ export const esCopy: Record<FormatId, Editorial> = {
       'Planos que ya no caben en un A2 y sobran en un A0',
       'Pósteres de congreso y láminas de presentación',
       'Patrones grandes de costura o de carpintería',
-      'Flipchart en algunos soportes europeos, si el caballete admite 594 mm de ancho',
+      'Rotafolio en algunos soportes europeos, si el caballete admite 594 mm de ancho',
     ],
     watchout:
       'Un marco de 61×91 cm tiene 610 × 910 mm de hueco. El A1, con 594 × 841 mm, queda holgado y con otra proporción: sobra marco, no es que «entre justito». El 70×100 es otra liga, 700 × 1000 mm.',
@@ -145,7 +145,7 @@ export const esCopy: Record<FormatId, Editorial> = {
       'Quien pide «un póster» en una tienda de marcos suele recibir un 50×70, no un A2. El 50×70 mide 500 × 700 mm: 80 mm más ancho y 106 mm más alto. No es un redondeo, es otra pieza.',
     ],
     uses: [
-      'Dibujo de figura y láminas de porfolio',
+      'Dibujo de figura y láminas de portafolio',
       'Carteles de escaparate cuando el A3 se queda corto',
       'Planos de un detalle, a una escala en la que el A3 ya comprime',
       'Pruebas de imprenta antes de subir a A1',
@@ -180,7 +180,7 @@ export const esCopy: Record<FormatId, Editorial> = {
       'Sirve para un dibujo que en A4 se queda pequeño, un menú, un póster de mostrador o un plano de mobiliario. No llega al A2 (420 × 594 mm) y no coincide con las hojas americanas ni con el marco de 30×40.',
     ],
     uses: [
-      'Dibujos, láminas de porfolio y planos de una estancia',
+      'Dibujos, láminas de portafolio y planos de una estancia',
       'Pósteres de mostrador y cartas de restaurante',
       'Dos páginas A4 enfrentadas, en una sola hoja',
       'Pruebas de un cartel antes de pasarlo a A2 o a 50×70',
@@ -207,12 +207,12 @@ export const esCopy: Record<FormatId, Editorial> = {
     h1: 'Tamaño A4',
     title: `Tamaño A4 estándar: 210 × 297 mm${BRAND}`,
     description:
-      'El A4 mide 210 × 297 mm (21 × 29,7 cm). En España se pide como folio, aunque el folio antiguo era mayor. No es igual que la carta USA.',
+      'El A4 mide 210 × 297 mm (21 × 29,7 cm). En España se pide como folio, aunque el folio antiguo era mayor. No es igual que la carta estadounidense.',
     summary:
       'El A4 mide 210 × 297 mm. Es el folio de la papelería en España y el tamaño de impresora por defecto, distinto de la carta y del 20×30.',
     lead: [
       'El A4 mide 210 × 297 mm (21 × 29,7 cm, 8,27 × 11,69 pulgadas). Es la hoja de la impresora, del informe y de la fotocopia. En una papelería española, «un paquete de folios» es esto. El folio anterior a la norma, 215 × 315 mm, es otra hoja: la ficha del folio las separa.',
-      'Dos A5 salen de un A4, y dos A4 hacen un A3. La proporción es la de la serie, √2, recortada al milímetro. A 300 ppp son 2.480 × 3.508 px, la exportación que MeasureOver usa en esta hoja cuando el navegador puede con el lienzo.',
+      'Dos A5 salen de un A4, y dos A4 hacen un A3. La proporción es la de la serie, √2, recortada al milímetro. A 300 ppp son 2.480 × 3.508 px, la exportación que MeasureOver usa en esta hoja cuando el navegador puede generar el archivo.',
     ],
     uses: [
       'Impresión diaria, informes y formularios',
@@ -251,7 +251,7 @@ export const esCopy: Record<FormatId, Editorial> = {
     ],
     uses: [
       'Cuadernos, diarios y libretas de bocetos',
-      'Invitaciones, flyers y programas de mano',
+      'Invitaciones, folletos y programas de mano',
       'Fichas y medias páginas de un informe en A4',
       'Pruebas de un dibujo antes de pasarlo a A4 o A3',
     ],
@@ -557,7 +557,7 @@ export const esCopy: Record<FormatId, Editorial> = {
     h1: 'Tamaño US Legal',
     title: `Tamaño US Legal: 215,9 × 355,6 mm${BRAND}`,
     description:
-      'El US Legal mide 8,5 × 14 pulgadas (215,9 × 355,6 mm). No es el oficio de 8,5 × 13 pulgadas ni un A4 largo. Un palmo más alto que la carta.',
+      'El US Legal mide 8,5 × 14 pulgadas (215,9 × 355,6 mm). No es el oficio de 8,5 × 13 pulgadas ni un A4 alargado. Queda tres pulgadas por encima de la carta.',
     summary:
       'El US Legal mide 215,9 × 355,6 mm (8,5 × 14 pulgadas). Es 25,4 mm más alto que el folio de los controladores, que mide 8,5 × 13.',
     lead: [
@@ -600,7 +600,7 @@ export const esCopy: Record<FormatId, Editorial> = {
       'El A3 mide 297 × 420 mm. El tabloide es 17,6 mm más estrecho y 11,8 mm más alto. Parecen intercambiables en una miniatura y no lo son en la guillotina. MeasureOver mide contra el tabloide en vertical, 279,4 × 431,8 mm.',
     ],
     uses: [
-      'Periódicos y dossiers en formato estadounidense',
+      'Periódicos y dosieres en formato estadounidense',
       'Láminas que vienen de una plantilla tabloide o ledger',
       'Pósteres pequeños de ese sistema, no de 30×40 cm',
       'Comprobar un archivo de A3 antes de mandarlo a una impresora configurada en tabloide',
@@ -632,7 +632,7 @@ export const esCopy: Record<FormatId, Editorial> = {
       'El póster de 30×40 cm mide 300 × 400 mm, proporción 3:4. Un A3 es 20 mm más alto y no entra en el marco.',
     lead: [
       'El 30×40 cm mide 300 × 400 mm justos (11,81 × 15,75 pulgadas), proporción 3:4. Es un tamaño de marco y de lámina, de los que se apilan en una tienda de pósteres, no una hoja ISO.',
-      'El A3 mide 297 × 420 mm. Se queda 3 mm corto de ancho y 20 mm largo de alto. Esos 20 mm son los que asoman o los que hay que cortar. Una foto de 20×30 cm, con paspartú, es un inquilino habitual de este marco; el papel del póster en sí es el 30×40.',
+      'El A3 mide 297 × 420 mm. Se queda 3 mm corto de ancho y 20 mm largo de alto. Esos 20 mm son los que asoman o los que hay que cortar. Una foto de 20×30 cm, con paspartú, es lo que suele ir en este marco; el papel del póster en sí es el 30×40.',
     ],
     uses: [
       'Láminas pequeñas y pósteres de escritorio o de recibidor',
@@ -701,8 +701,8 @@ export const esCopy: Record<FormatId, Editorial> = {
     summary:
       'El 50×70 cm mide 500 × 700 mm. Es el póster habitual, 7 mm más bajo que el B2 y bastante más grande que el A2.',
     lead: [
-      'El 50×70 cm mide 500 × 700 mm (19,69 × 27,56 pulgadas), proporción 5:7. Es el póster que se da por supuesto en una tienda de marcos en España y la affisch de 50×70 en Suecia: láminas, citas, fotografía de pared.',
-      'El B2 de ISO mide 500 × 707 mm. Mismo ancho, 7 mm más alto. El A2 mide 420 × 594 mm, claramente más pequeño. Si el carro de la tienda dice 50×70, el archivo va a 500 × 700 mm, no «al A2 de siempre» ni al B2.',
+      'El 50×70 cm mide 500 × 700 mm (19,69 × 27,56 pulgadas), proporción 5:7. En España es el póster que se pide en una tienda de marcos; en Suecia, el póster de 50×70 es igual de habitual. Sirve para láminas, citas y fotos de pared.',
+      'El B2 de ISO mide 500 × 707 mm. Mismo ancho, 7 mm más alto. El A2 mide 420 × 594 mm, claramente más pequeño. Si el pedido de la tienda dice 50×70, el archivo va a 500 × 700 mm, no «al A2 de siempre» ni al B2.',
     ],
     uses: [
       'El póster estándar de salón y de dormitorio',
@@ -740,7 +740,7 @@ export const esCopy: Record<FormatId, Editorial> = {
       'El B1 mide 707 × 1000 mm: misma altura, 7 mm más de ancho. El A1 mide 594 × 841 mm, bastante menor. El A0, 841 × 1189 mm, es más grande y de otra proporción. El nombre del marco manda: 700 × 1000 mm, no «el A más cercano».',
     ],
     uses: [
-      'Pósteres de statement, encima de un sofá o en un recibidor alto',
+      'Pósteres grandes, de los que se cuelgan sobre un sofá o en un recibidor alto',
       'Marco con paspartú para un 50×70',
       'Fotografía ampliada que en 50×70 se queda corta',
       'Impresión a 150 ppp: a 300 ppp el archivo pasa de 8000 × 11.000 píxeles',
@@ -781,7 +781,7 @@ export const esCopy: Record<FormatId, Editorial> = {
       'Una alternativa al 50×70 cuando se quiere más alto y más ancho a la vez',
     ],
     watchout:
-      'No es un A1 (594 × 841 mm) ni un B1 (707 × 1000 mm) ni un 70×100. Y no es, tampoco, el one-sheet de cine de 27×41 pulgadas. Si el marco dice 61×91, corta a 610 × 910 mm. Si el archivo nació a 24×36 pulgadas, decide si recortas 4,4 mm de alto o buscas un marco que declare 24×36.',
+      'No es un A1 (594 × 841 mm) ni un B1 (707 × 1000 mm) ni un 70×100. Tampoco es el cartel de cine estadounidense de una hoja, de 27×41 pulgadas. Si el marco dice 61×91, corta a 610 × 910 mm. Si el archivo nació a 24×36 pulgadas, decide si recortas 4,4 mm de alto o buscas un marco que indique 24×36.',
     faqs: [
       {
         q: '¿Cuánto mide el 61×91 en milímetros?',
@@ -882,7 +882,7 @@ export const esCopy: Record<FormatId, Editorial> = {
     uses: [
       'Ampliaciones de una foto que en 10×15 se queda justa',
       'Marcos de mesa rotulados 13×18',
-      'Hojas de porfolio pequeñas',
+      'Hojas de portafolio pequeñas',
       'El paso anterior a un 15×20 o un 18×24',
     ],
     watchout:
@@ -918,7 +918,7 @@ export const esCopy: Record<FormatId, Editorial> = {
       'Fotos enmarcadas de mesa o de una galería pequeña',
       'El tamaño de laboratorio entre el 13×18 y el 18×24',
       'Láminas que luego se repiten, más grandes, a 30×40',
-      'Porfolios en los que un A5 se queda estrecho de ancho',
+      'Portafolios en los que un A5 se queda estrecho de ancho',
     ],
     watchout:
       'Un marco A5 no vale. Tampoco un 5×7 pulgadas, que es el primo del 13×18, no de este. Si la imagen está a 2:3 (la del 10×15), en un 15×20 hay que recortar o dejar banda: 3:4 no es 2:3.',
@@ -953,7 +953,7 @@ export const esCopy: Record<FormatId, Editorial> = {
       'Ampliaciones de pared en casa, por debajo del 20×30',
       'Marcos rotulados 18×24 en laboratorios y tiendas de foto',
       'La misma composición que un 15×20, un poco más grande, sin cambiar el recorte',
-      'Porfolios que no quieren dar el salto al A4 ni al 20×30',
+      'Portafolios que no quieren dar el salto al A4 ni al 20×30',
     ],
     watchout:
       'Como la proporción coincide con el 15×20 y el 30×40, se puede ampliar sin reencuadrar. No pasa lo mismo hacia el 13×18 ni hacia el 20×30: esos recortan. Y un marco «de libro» en B5 no sirve.',
