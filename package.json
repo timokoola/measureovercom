@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "typecheck": "astro check",
     "validate:content": "node scripts/validate-content.ts",
+    "check:utf8": "node scripts/check-utf8.ts",
     "astro": "astro"
   },
   "dependencies": {

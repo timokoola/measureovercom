@@ -1,0 +1,95 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import LocaleFrame from './LocaleFrame.astro';
+import type { HubView } from '../data/formats/pages';
+
+interface Props {
+  hub: HubView;
+}
+
+const { hub } = Astro.props;
+const site = Astro.site ?? new URL('https://measureover.com');
+const url = new URL(hub.path, site).href;
+
+const webPage = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: hub.h1,
+  description: hub.description,
+  url,
+  inLanguage: hub.htmlLang,
+  dateModified: hub.lastModified,
+  isPartOf: { '@type': 'WebSite', name: 'MeasureOver', url: site.href },
+  publisher: { '@type': 'Organization', name: 'MeasureOver', url: site.href },
+};
+
+const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: hub.htmlLang,
+  mainEntity: hub.faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+
+const json = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
+const h2 = 'text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100 mt-12 mb-4';
+---
+
+<LocaleFrame
+  title={hub.title}
+  description={hub.description}
+  lang={hub.htmlLang}
+  ogLocale={hub.ogLocale}
+  alternates={hub.alternates}
+  switcher={hub.switcher}
+  hubPath={hub.path}
+  hubLabel={hub.h1}
+  languageLabel={hub.headings.language}
+  toolLabel={hub.headings.toolGeneric}
+>
+  <script slot="head" type="application/ld+json" is:inline set:html={json(webPage)} />
+  <script slot="head" type="application/ld+json" is:inline set:html={json(faqPage)} />
+  <Breadcrumbs crumbs={hub.crumbs} />
+
+  <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-gray-100 mb-4">{hub.h1}</h1>
+  {hub.intro.map((paragraph) => <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-4">{paragraph}</p>)}
+
+  {
+    hub.groups.map((group) => (
+      <section class="mt-12" aria-labelledby={group.title}>
+        <h2 id={group.title} class="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100 mb-2">{group.title}</h2>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">{group.blurb}</p>
+        <ul class="grid gap-3 sm:grid-cols-2">
+          {group.cards.map((card) => (
+            <li>
+              <a href={card.href} class="block h-full rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-dark-surface p-4 hover:border-burnt-orange">
+                <span class="font-semibold text-gray-900 dark:text-gray-100">{card.label}</span>
+                <span class="block text-sm text-gray-600 dark:text-gray-400 mt-1">{card.detail}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <section aria-labelledby="hub-faq">
+    <h2 id="hub-faq" class={h2}>{hub.headings.faq}</h2>
+    <dl class="space-y-6">
+      {
+        hub.faqs.map((faq) => (
+          <div>
+            <dt class="font-semibold text-gray-900 dark:text-gray-100 mb-2">{faq.q}</dt>
+            <dd class="text-gray-700 dark:text-gray-300 leading-relaxed">{faq.a}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+  <p class="mt-8 text-sm text-gray-600 dark:text-gray-400">
+    {hub.headings.updated} <time datetime={hub.lastModified}>{hub.updatedLabel}</time>.
+  </p>
+</LocaleFrame>

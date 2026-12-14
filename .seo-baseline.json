@@ -1,0 +1,163 @@
+{
+ "site": "https://measureover.com",
+ "date": "2026-12-14T10:29:39.036Z",
+ "urlCount": 18,
+ "snaps": {
+  "/": {
+   "url": "https://measureover.com/",
+   "status": 200,
+   "robots": "",
+   "xrobots": "",
+   "canonical": "https://measureover.com/",
+   "title": "Measure on a Photo & Scale It to Paper — MeasureOver",
+   "description": "Free online tool to measure on an image: draw guide lines over a photo and read every point in mm, cm or inches on A6–A0 or US paper. Prints at 300 DPI. No upload.",
+   "hreflang": 0,
+   "jsonld": 2,
+   "bytes": 32548
+  },
+  "/glossary/": {
+   "url": "https://measureover.com/glossary/",
+   "status": 200,
+   "robots": "",
+   "xrobots": "",
+   "canonical": "https://measureover.com/glossary/",
+   "title": "Glossary of Drawing and Measurement Terms | MeasureOver",
+   "description": "Plain-language definitions of the measurement and drawing terms used here. 1 page, each tied to the MeasureOver image measurement tool.",
+   "hreflang": 0,
+   "jsonld": 2,
+   "bytes": 8425
+  },
+  "/guides/": {
+   "url": "https://measureover.com/guides/",
+   "status": 200,
+   "robots": "",
+   "xrobots": "",
+   "canonical": "https://measureover.com/guides/",
+   "title": "Guides — Measuring and Scaling Drawings From Photos | MeasureOver",
+   "description": "Step-by-step walkthroughs for scaling and transferring drawings from a photo. 1 page, each tied to the MeasureOver image measurement tool.",
+   "hreflang": 0,
+   "jsonld": 2,
+   "bytes": 8545
+  },
+  "/paper-sizes/": {
+   "url": "https://measureover.com/paper-sizes/",
+   "status": 200,
+   "robots": "",
+   "xrobots": "",
+   "canonical": "https://measureover.com/paper-sizes/",
+   "title": "Paper Sizes in mm, Inches and Pixels — A6 to A0, US | MeasureOver",
+   "description": "Exact dimensions, aspect ratios and 300 DPI pixel sizes for every supported sheet. 10 pages, each tied to the MeasureOver image measurement tool.",
+   "hreflang": 0,
+   "jsonld": 2,
+   "bytes": 13699
+  },
+  "/use-cases/": {
+   "url": "https://measureover.com/use-cases/",
+   "status": 200,
+   "robots": "",
+   "xrobots": "",
+   "canonical": "https://measureover.com/use-cases/",
+   "title": "Use Cases — Stencils, Patterns and Murals From a Photo | MeasureOver",
+   "description": "How MeasureOver is used for stencils, patterns, murals and other real jobs. 1 page, each tied to the MeasureOver image measurement tool.",
+   "hreflang": 0,
+   "jsonld": 2,
+   "bytes": 8579
+  },
+  "/glossary/scale/": {
+   "url": "https://measureover.com/glossary/scale/",
+   "status": 200,
+   "robots": "",
+   "xrobots": "",
+   "canonical": "https://measureover.com/glossary/scale/",
+   "title": "Scale in Drawing — What It Means | MeasureOver",
+   "description": "Scale is the ratio between a drawing and the thing it depicts. What it means in practice, how it differs from proportion, and how to keep it consistent.",
+   "hreflang": 0,
+   "jsonld": 2,
+   "bytes": 12159
+  },
+  "/guides/measure-from-photo/": {
+   "url": "https://measureover.com/guides/measure-from-photo/",
+   "status": 200,
+   "robots": "",
+   "xrobots": "",
+   "canonical": "https://measureover.com/guides/measure-from-photo/",
+   "title": "How to Measure a Drawing From a Photo | MeasureOver",
+   "description": "A repeatable way to transfer proportions from a photo to paper: place guide lines, read where they cross in millimetres, then mark those points on your sheet.",
+   "hreflang": 0,
+   "jsonld": 2,
+   "bytes": 15640
+  },
+  "/paper-sizes/a0/": {
+   "url": "https://measureover.com/paper-sizes/a0/",
+   "status": 200,
+   "robots": "",
+   "xrobots": "",
+   "canonical": "https://measureover.com/paper-sizes/a0/",
+   "title": "A0 Paper Size — 841 × 1189 mm | MeasureOver",
+   "description": "A0 is 841 × 1189 mm (33.11 × 46.81 in), a 1:1.41 sheet that prints at 9933 × 14043 px at 300 DPI. Scale a drawing from a photo to A0.",
+   "hreflang": 0,
+   "jsonld": 2,
+   "bytes": 16456
+  },
+  "/paper-sizes/a2/": {
+   "url": "https://measureover.com/paper-sizes/a2/",
+   "status": 200,
+   "robots": "",
+   "xrobots": "",
+   "canonical": "https://measureover.com/paper-sizes/a2/",
+   "title": "A2 Paper Size — 420 × 594 mm | MeasureOver",
+   "description": "A2 is 420 × 594 mm (16.54 × 23.39 in), a 1:1.41 sheet that prints at 4961 × 7016 px at 300 DPI. Scale a drawing from a photo to A2.",
+   "hreflang": 0,
+   "jsonld": 2,
+   "bytes": 16503
+  },
+  "/paper-sizes/a4/": {
+   "url": "https://measureover.com/paper-sizes/a4/",
+   "status": 200,
+   "robots": "",
+   "xrobots": "",
+   "canonical": "https://measureover.com/paper-sizes/a4/",
+   "title": "A4 Paper Size — 210 × 297 mm | MeasureOver",
+   "description": "A4 is 210 × 297 mm (8.27 × 11.69 in), a 1:1.41 sheet that prints at 2480 × 3508 px at 300 DPI. Scale a drawing from a photo to A4.",
+   "hreflang": 0,
+   "jsonld": 2,
+   "bytes": 17717
+  },
+  "/paper-sizes/a6/": {
+   "url": "https://measureover.com/paper-sizes/a6/",
+   "status": 200,
+   "robots": "",
+   "xrobots": "",
+   "canonical": "https://measureover.com/paper-sizes/a6/",
+   "title": "A6 Paper Size — 105 × 148 mm | MeasureOver",
+   "description": "A6 is 105 × 148 mm (4.13 × 5.83 in), a 1:1.41 sheet that prints at 1240 × 1748 px at 300 DPI. Scale a drawing from a photo to A6.",
+   "hreflang": 0,
+   "jsonld": 2,
+   "bytes": 16410
+  },
+  "/paper-sizes/us-letter/": {
+   "url": "https://measureover.com/paper-sizes/us-letter/",
+   "status": 200,
+   "robots": "",
+   "xrobots": "",
+   "canonical": "https://measureover.com/paper-sizes/us-letter/",
+   "title": "US Letter Paper Size — 215.9 × 279.4 mm | MeasureOver",
+   "description": "US Letter is 215.9 × 279.4 mm (8.5 × 11 in), a 1:1.29 sheet that prints at 2550 × 3300 px at 300 DPI. Scale a drawing from a photo to US Letter.",
+   "hreflang": 0,
+   "jsonld": 2,
+   "bytes": 16700
+  },
+  "/use-cases/stencil-from-photo/": {
+   "url": "https://measureover.com/use-cases/stencil-from-photo/",
+   "status": 200,
+   "robots": "",
+   "xrobots": "",
+   "canonical": "https://measureover.com/use-cases/stencil-from-photo/",
+   "title": "Making a Stencil From a Photograph | MeasureOver",
+   "description": "Turn a photo into a cut-ready stencil: reduce it to solid shapes, place guide lines so the shapes land in the right spot, and print at your paper size.",
+   "hreflang": 0,
+   "jsonld": 2,
+   "bytes": 13393
+  }
+ }
+}

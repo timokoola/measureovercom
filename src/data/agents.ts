@@ -1,4 +1,5 @@
 import { PAPER_SIZES } from '../utils/paperSizes.ts';
+import { localizedLlms } from './formats/index.ts';
 import { PAPER_LABELS, PAPER_ORDER } from './paperSizes.ts';
 import { CATEGORY_LABELS, type PageIndex } from './types.ts';
 
@@ -80,6 +81,10 @@ It does not measure real-world distances in a photo unless the user knows the si
 - [paper-sizes.json](${SITE}/paper-sizes.json): every supported sheet as JSON
 
 ${sections.join('\n\n')}
+
+${localizedLlms('es')}
+
+${localizedLlms('sv')}
 `;
 }
 
@@ -159,6 +164,10 @@ Pixel (1500, 2000) → (105.0, 140.0) mm from the top-left of the sheet.
 - Overview for LLMs: ${SITE}/llms.txt
 - Guides, use cases, glossary and per-sheet pages: ${SITE}/guides/,
   ${SITE}/use-cases/, ${SITE}/glossary/, ${SITE}/paper-sizes/
+- Paper, poster and photo sizes in Spanish (Spain) and Swedish. These pages
+  include B-series, trade poster sizes and photo-lab sizes the tool does not
+  measure against. The millimetre figures are ISO 216 or exact centimetre
+  trade sizes, not estimates: ${SITE}/es/tamano/ and ${SITE}/sv/storlek/
 - Contact: see ${SITE}/.well-known/security.txt
 `;
 }

@@ -1,18 +1,41 @@
 ---
 import '../styles/global.css';
 
+interface Alternate {
+  hreflang: string;
+  href: string;
+}
+
 interface Props {
   title: string;
   description?: string;
   /** For pages that must exist but should not be indexed, such as the 404. */
   noindex?: boolean;
+  /** BCP 47 language of the document. English pages stay `en`. */
+  lang?: string;
+  /** Open Graph locale, e.g. es_ES. */
+  ogLocale?: string;
+  /** Reciprocal hreflang alternates, including this page. */
+  alternates?: Alternate[];
 }
 
 const {
   title,
   noindex = false,
+  lang = 'en',
+  ogLocale = 'en_US',
+  alternates = [],
   description = 'MeasureOver - Fast, lightweight image measurement tool for drawing guidance. Upload images and draw measurement lines with coordinate calculations.',
 } = Astro.props;
+
+const OG_LOCALE: Record<string, string> = {
+  en: 'en_US',
+  'es-ES': 'es_ES',
+  'sv-SE': 'sv_SE',
+};
+const ogAlternates = alternates
+  .map((alt) => OG_LOCALE[alt.hreflang])
+  .filter((code): code is string => Boolean(code) && code !== ogLocale);
 
 const siteOrigin = Astro.site ?? new URL('https://measureover.com');
 const canonical = new URL(Astro.url.pathname, siteOrigin).href;
@@ -24,9 +47,9 @@ const glyphexEnabled = import.meta.env.PROD;
 ---
 
 <!doctype html>
-<html lang="en" class="light">
+<html lang={lang} class="light">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
     <meta name="theme-color" content="#cc5500" />
@@ -41,7 +64,9 @@ const glyphexEnabled = import.meta.env.PROD;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content="MeasureOver" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={ogLocale} />
+    {ogAlternates.map((code) => <meta property="og:locale:alternate" content={code} />)}
+    {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
 
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />

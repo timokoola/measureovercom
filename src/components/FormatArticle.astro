@@ -1,0 +1,143 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import LocaleFrame from './LocaleFrame.astro';
+import type { FormatView } from '../data/formats/pages';
+
+interface Props {
+  page: FormatView;
+}
+
+const { page } = Astro.props;
+const site = Astro.site ?? new URL('https://measureover.com');
+const url = new URL(page.path, site).href;
+
+const webPage = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: page.h1,
+  description: page.description,
+  url,
+  inLanguage: page.htmlLang,
+  dateModified: page.lastModified,
+  isPartOf: { '@type': 'WebSite', name: 'MeasureOver', url: site.href },
+  publisher: { '@type': 'Organization', name: 'MeasureOver', url: site.href },
+};
+
+const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: page.htmlLang,
+  mainEntity: page.faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+
+const json = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
+const h2 = 'text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100 mt-12 mb-4';
+const cell = 'px-4 py-3 text-gray-700 dark:text-gray-300';
+---
+
+<LocaleFrame
+  title={page.title}
+  description={page.description}
+  lang={page.htmlLang}
+  ogLocale={page.ogLocale}
+  alternates={page.alternates}
+  switcher={page.switcher}
+  hubPath={page.hubPath}
+  hubLabel={page.hubLabel}
+  languageLabel={page.headings.language}
+  toolLabel={page.headings.toolGeneric}
+>
+  <script slot="head" type="application/ld+json" is:inline set:html={json(webPage)} />
+  <script slot="head" type="application/ld+json" is:inline set:html={json(faqPage)} />
+  <Breadcrumbs crumbs={page.crumbs} />
+
+  <article>
+    <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-gray-100 mb-4">{page.h1}</h1>
+    {page.lead.map((paragraph) => <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-4">{paragraph}</p>)}
+
+    <h2 class={h2}>{page.headings.measures}</h2>
+    {
+      page.tables.map((table) => (
+        <div class="mt-6 overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-dark-surface">
+          <table class="w-full text-sm text-left">
+            <caption class="px-4 py-3 text-left font-semibold text-gray-900 dark:text-gray-100">{table.caption}</caption>
+            <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+              {table.rows.map((row) => (
+                <tr>
+                  <th scope="row" class={cell}>{row.label}</th>
+                  <td class={cell}>{row.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))
+    }
+
+    <h2 class={h2}>{page.headings.compare}</h2>
+    <ul class="list-disc pl-6 space-y-2 text-gray-700 dark:text-gray-300 leading-relaxed">
+      {page.comparisons.map((line) => <li>{line}</li>)}
+    </ul>
+
+    <h2 class={h2}>{page.headings.uses}</h2>
+    <ul class="list-disc pl-6 space-y-1 text-gray-700 dark:text-gray-300">
+      {page.uses.map((use) => <li>{use}</li>)}
+    </ul>
+
+    <h2 class={h2}>{page.headings.watchout}</h2>
+    <p class="text-gray-700 dark:text-gray-300 leading-relaxed">{page.watchout}</p>
+
+    <p class="mt-10">
+      <a
+        href={page.toolHref ?? '/'}
+        class="inline-block rounded-lg bg-burnt-orange hover:bg-burnt-orange-hover text-white font-semibold px-5 py-3"
+      >
+        {page.toolHref ? page.headings.tool : page.headings.toolGeneric}
+      </a>
+    </p>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq" class={h2}>{page.headings.faq}</h2>
+      <dl class="space-y-6">
+        {
+          page.faqs.map((faq) => (
+            <div>
+              <dt class="font-semibold text-gray-900 dark:text-gray-100 mb-2">{faq.q}</dt>
+              <dd class="text-gray-700 dark:text-gray-300 leading-relaxed">{faq.a}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <aside class="mt-10 text-sm text-gray-600 dark:text-gray-400 leading-relaxed" aria-label={page.headings.updated}>
+      <p>{page.provenance}</p>
+      <p class="mt-2">
+        {page.headings.updated} <time datetime={page.lastModified}>{page.updatedLabel}</time>.
+      </p>
+    </aside>
+  </article>
+
+  <section aria-labelledby="related">
+    <h2 id="related" class={h2}>{page.headings.related}</h2>
+    <ul class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+      {
+        page.related.map((item) => (
+          <li>
+            <a href={item.href} class="block rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-dark-surface px-3 py-2 hover:border-burnt-orange">
+              <span class="font-semibold text-gray-900 dark:text-gray-100">{item.label}</span>
+              <span class="block text-gray-600 dark:text-gray-400">{item.detail}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-4 text-sm">
+      <a href={page.hubPath} class="text-burnt-orange font-semibold hover:underline">{page.headings.all}</a>
+    </p>
+  </section>
+</LocaleFrame>

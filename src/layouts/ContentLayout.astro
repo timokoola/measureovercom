@@ -8,17 +8,25 @@ import { ALL_CATEGORIES, CATEGORY_LABELS } from '../data';
  * embed MeasurementApp: content pages stay script-free and link to the tool
  * (preconfigured via `?paper=`) instead of hydrating 78 KB on every URL.
  */
+interface Alternate {
+  hreflang: string;
+  href: string;
+}
+
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  lang?: string;
+  ogLocale?: string;
+  alternates?: Alternate[];
 }
 
-const { title, description, noindex } = Astro.props;
+const { title, description, noindex, lang, ogLocale, alternates } = Astro.props;
 const current = Astro.url.pathname.split('/')[1];
 ---
 
-<Layout title={title} description={description} noindex={noindex}>
+<Layout title={title} description={description} noindex={noindex} lang={lang} ogLocale={ogLocale} alternates={alternates}>
   <slot name="head" slot="head" />
   <header class="border-b border-gray-200 dark:border-gray-800">
     <div class="max-w-5xl mx-auto px-4 md:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
