@@ -1,0 +1,15 @@
+---
+import FormatArticle from '../../../components/FormatArticle.astro';
+import { formatViews } from '../../../data/formats';
+
+export function getStaticPaths() {
+  return formatViews('es').map((page) => ({
+    params: { format: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+---
+
+<FormatArticle page={page} />

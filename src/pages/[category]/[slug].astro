@@ -12,6 +12,7 @@ import {
 } from '../../data';
 import { PAPER_LABELS, PAPER_ORDER } from '../../data/paperSizes';
 import { PAPER_SIZES } from '../../utils/paperSizes';
+import { alternatesForPath } from '../../data/formats';
 
 export async function getStaticPaths() {
   const slugs = await getAllSlugs();
@@ -77,10 +78,12 @@ if (page.category === 'paper-sizes') {
 }
 
 const h2 = 'text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100 mt-12 mb-4';
+const alternates = page.category === 'paper-sizes' ? alternatesForPath(page.canonicalPath) : undefined;
+const translationLinks = (alternates ?? []).filter((alt) => alt.hreflang === 'es-ES' || alt.hreflang === 'sv-SE');
 const cell = 'px-4 py-3 text-gray-700 dark:text-gray-300';
 ---
 
-<ContentLayout title={`${page.title} | MeasureOver`} description={page.metaDescription}>
+<ContentLayout title={`${page.title} | MeasureOver`} description={page.metaDescription} alternates={alternates}>
   <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
   <Breadcrumbs
     crumbs={[
@@ -95,6 +98,20 @@ const cell = 'px-4 py-3 text-gray-700 dark:text-gray-300';
       {page.h1}
     </h1>
     <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">{page.summary}</p>
+    {
+      translationLinks.length > 0 && (
+        <p class="mt-4 text-sm text-gray-600 dark:text-gray-400">
+          {translationLinks.map((alt, i) => (
+            <>
+              {i > 0 && <span aria-hidden="true"> · </span>}
+              <a href={new URL(alt.href).pathname} hreflang={alt.hreflang} class="text-burnt-orange hover:underline">
+                {alt.hreflang === 'es-ES' ? 'Tamaño en español' : 'Mått på svenska'}
+              </a>
+            </>
+          ))}
+        </p>
+      )
+    }
 
     {
       page.category === 'paper-sizes' && (

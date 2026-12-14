@@ -25,6 +25,7 @@ import {
 import { isValidSlug, findSlugCollisions, canonicalPath } from '../src/data/slugs.ts';
 import { ALL_CATEGORIES, type CategoryName } from '../src/data/types.ts';
 import { PAPER_ORDER, buildPaperSizePage } from '../src/data/paperSizes.ts';
+import { checkLocalizedContent } from '../src/data/formats/check.ts';
 
 const CONTENT_ROOT = 'content';
 
@@ -184,6 +185,11 @@ for (const page of allPages) {
       message: 'orphan: no other page links here via related:',
     });
   }
+}
+
+for (const issue of checkLocalizedContent()) {
+  const bucket = issue.level === 'error' ? errors : warnings;
+  bucket.push({ file: 'formats', message: issue.message });
 }
 
 // --- report ---

@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Alternate {
+  hreflang: string;
+  href: string;
+}
+
+interface SwitchLink {
+  label: string;
+  href?: string;
+  current: boolean;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  lang: string;
+  ogLocale: string;
+  alternates: Alternate[];
+  switcher: SwitchLink[];
+  hubPath: string;
+  hubLabel: string;
+  languageLabel: string;
+  toolLabel: string;
+}
+
+const { title, description, lang, ogLocale, alternates, switcher, hubPath, hubLabel, languageLabel, toolLabel } =
+  Astro.props;
+
+const blurb =
+  lang === 'es-ES'
+    ? 'Herramienta gratuita para medir sobre una foto y pasarla al papel. La imagen no sale del navegador.'
+    : 'Gratis verktyg som mäter på ett foto och skalar det till papper. Bilden lämnar inte webbläsaren.';
+const sectionsLabel = lang === 'es-ES' ? 'En esta lengua' : 'På det här språket';
+const alsoLabel = lang === 'es-ES' ? 'También' : 'Även';
+const year = 2026;
+---
+
+<Layout title={title} description={description} lang={lang} ogLocale={ogLocale} alternates={alternates}>
+  <slot name="head" slot="head" />
+  <header class="border-b border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-4 md:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900 dark:text-gray-100">MeasureOver</a>
+      <nav aria-label={languageLabel} class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <a href={hubPath} class="text-gray-700 dark:text-gray-300 hover:text-burnt-orange font-semibold">{hubLabel}</a>
+        {
+          switcher.map((item) =>
+            item.current || !item.href ? (
+              <span aria-current={item.current ? 'true' : undefined} class="text-burnt-orange font-semibold">
+                {item.label}
+              </span>
+            ) : (
+              <a href={item.href} class="text-gray-700 dark:text-gray-300 hover:text-burnt-orange" hreflang={item.label === 'English' || item.label === 'Paper sizes' ? 'en' : item.label === 'Español' ? 'es-ES' : 'sv-SE'}>
+                {item.label}
+              </a>
+            )
+          )
+        }
+        <a href="/" class="rounded-lg bg-burnt-orange hover:bg-burnt-orange-hover text-white font-semibold px-3 py-1.5">
+          {toolLabel}
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 md:px-8 pt-10">
+    <slot />
+  </main>
+
+  <footer class="mt-20 border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-4 md:px-8 py-12 grid gap-8 sm:grid-cols-3 text-sm">
+      <div class="space-y-2">
+        <a href="/" class="font-bold text-gray-900 dark:text-gray-100">MeasureOver</a>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">{blurb}</p>
+      </div>
+      <nav aria-label={sectionsLabel} class="space-y-2">
+        <h2 class="font-semibold text-gray-900 dark:text-gray-100">{hubLabel}</h2>
+        <ul class="space-y-1.5">
+          <li><a href={hubPath} class="text-gray-600 dark:text-gray-400 hover:text-burnt-orange">{hubLabel}</a></li>
+          <li><a href="/" class="text-gray-600 dark:text-gray-400 hover:text-burnt-orange">{toolLabel}</a></li>
+          <li><a href="/llms.txt" class="text-gray-600 dark:text-gray-400 hover:text-burnt-orange">llms.txt</a></li>
+        </ul>
+      </nav>
+      <nav aria-label={alsoLabel} class="space-y-2">
+        <h2 class="font-semibold text-gray-900 dark:text-gray-100">{alsoLabel}</h2>
+        <ul class="space-y-1.5">
+          <li><a href="/es/tamano/" class="text-gray-600 dark:text-gray-400 hover:text-burnt-orange" hreflang="es-ES">Tamaños de papel</a></li>
+          <li><a href="/sv/storlek/" class="text-gray-600 dark:text-gray-400 hover:text-burnt-orange" hreflang="sv-SE">Pappersstorlekar</a></li>
+          <li><a href="/paper-sizes/" class="text-gray-600 dark:text-gray-400 hover:text-burnt-orange" hreflang="en">Paper sizes</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="pb-10 text-center text-xs text-gray-500">© {year} Timo Koola</p>
+  </footer>
+</Layout>

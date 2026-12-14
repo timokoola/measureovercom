@@ -39,6 +39,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Check built HTML is UTF-8
+        run: npm run check:utf8
+
       - name: Check crawler- and agent-facing files are present
         run: |
           # 404.html matters most: without it Pages answers every unknown URL
